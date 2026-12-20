@@ -1,0 +1,18 @@
+name: Rinomina index
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rinomina:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rinomina file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv -f sito-economy-auto.html index.html
+          git rm .github/workflows/rinomina-index.yml
+          git commit -m "Sostituisci index.html con nuovo sito Economy Auto"
+          git push
