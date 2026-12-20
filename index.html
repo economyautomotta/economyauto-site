@@ -461,6 +461,75 @@ section{padding:96px 0}
   .assist-urgent .btn{width:100%}
 }
 
+/* ---------- Valutazione usato (pagina dedicata) ---------- */
+a.trust-item{text-decoration:none;position:relative;transition:background .2s ease}
+a.trust-item:hover{background:var(--silver)}
+a.trust-item .trust-arrow{
+  margin-left:auto;flex:none;width:38px;height:38px;border-radius:50%;
+  border:1px solid #a8a8a8;display:grid;place-items:center;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+}
+a.trust-item:hover .trust-arrow{background:#000;color:#fff;border-color:#000;transform:translateX(3px)}
+.service .btn{margin-top:22px;min-height:48px;padding:11px 22px}
+.valuation-page{background:var(--silver);padding:64px 0 96px;min-height:70vh}
+.back-link{
+  display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;
+  margin-bottom:34px;padding:10px 4px;
+}
+.back-link:hover{text-decoration:underline}
+.back-link svg{transition:transform .2s ease}
+.back-link:hover svg{transform:translateX(-3px)}
+.valuation-page h2:focus{outline:none}
+.photo-tips{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;font-weight:700}
+.photo-tips li{display:flex;gap:12px;align-items:flex-start}
+.photo-tips svg{flex:none;color:var(--blue);margin-top:3px}
+.field select{
+  font:inherit;font-weight:600;color:var(--ink);background:#fff;width:100%;
+  border:1px solid #c4c4c4;border-radius:14px;padding:13px 42px 13px 16px;min-height:54px;cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.field select:focus{border-color:var(--black);box-shadow:0 0 0 3px rgba(0,120,214,.22);outline:none}
+.field select[aria-invalid="true"]{border-color:#b3261e;background-color:#fff9f8}
+.price-input{position:relative}
+.price-input input{padding-right:44px}
+.price-input span{
+  position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  font-weight:700;color:var(--muted);pointer-events:none;
+}
+.photo-drop{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
+  border:1.5px dashed #a8a8a8;border-radius:16px;padding:30px 20px;cursor:pointer;background:#fbfbfb;
+  transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.photo-drop:hover{border-color:var(--black);background:var(--silver)}
+.photo-drop:focus-within{border-color:var(--black);box-shadow:0 0 0 3px rgba(0,120,214,.22)}
+.photo-drop.invalid{border-color:#b3261e;background:#fff9f8}
+.photo-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.photo-drop .photo-ico{
+  width:52px;height:52px;border-radius:50%;background:var(--black);color:#fff;
+  display:grid;place-items:center;margin-bottom:4px;
+}
+.photo-drop b{font-size:1.05rem}
+.photo-drop span{color:var(--muted);font-weight:600;font-size:.93rem;max-width:26rem}
+.photo-previews{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.photo-previews:empty{display:none}
+.photo-thumb{position:relative;border-radius:12px;overflow:hidden;background:var(--silver-2);margin:0}
+.photo-thumb img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo-thumb button{
+  position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(0,0,0,.68);color:#fff;display:grid;place-items:center;
+}
+.photo-thumb button:hover{background:#000}
+.photo-count{font-weight:700;color:var(--muted);margin:12px 0 0;font-size:.95rem}
+.photo-count:empty{display:none}
+@media (max-width:720px){
+  .valuation-page{padding:40px 0 72px}
+  .photo-previews{grid-template-columns:repeat(3,1fr)}
+  a.trust-item .trust-arrow{display:none}
+}
+
 /* ---------- Contatti ---------- */
 .contact-sec{background:var(--silver)}
 .contact-panel{
@@ -755,7 +824,7 @@ dialog[open]{animation:modal-in .45s var(--ease)}
         <div class="slide-price"><small>Prezzo</small><b>15.500 €</b></div>
         <div class="slide-badges">
           <span><svg width="16" height="16" aria-hidden="true"><use href="#i-shield"/></svg> Garanzia 12 mesi</span>
-          <span><svg width="16" height="16" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento 72 mesi</span>
+          <span><svg width="16" height="16" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento fino a 72 mesi</span>
         </div>
         <div class="slide-cta">
           <button class="btn btn-outline-light" type="button" data-detail="cla">Dettagli</button>
@@ -776,7 +845,7 @@ dialog[open]{animation:modal-in .45s var(--ease)}
         <div class="slide-price"><small>Prezzo</small><b>16.800 €</b></div>
         <div class="slide-badges">
           <span><svg width="16" height="16" aria-hidden="true"><use href="#i-shield"/></svg> Garanzia 12 mesi</span>
-          <span><svg width="16" height="16" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento 72 mesi</span>
+          <span><svg width="16" height="16" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento fino a 72 mesi</span>
         </div>
         <div class="slide-cta">
           <button class="btn btn-outline-light" type="button" data-detail="evoque">Dettagli</button>
@@ -797,7 +866,7 @@ dialog[open]{animation:modal-in .45s var(--ease)}
         <div class="slide-price"><small>Prezzo</small><b>8.500 €</b></div>
         <div class="slide-badges">
           <span><svg width="16" height="16" aria-hidden="true"><use href="#i-shield"/></svg> Garanzia 12 mesi</span>
-          <span><svg width="16" height="16" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento 72 mesi</span>
+          <span><svg width="16" height="16" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento fino a 72 mesi</span>
         </div>
         <div class="slide-cta">
           <button class="btn btn-outline-light" type="button" data-detail="volvo">Dettagli</button>
@@ -818,7 +887,7 @@ dialog[open]{animation:modal-in .45s var(--ease)}
         <div class="slide-price"><small>Prezzo previsto</small><b>6.200 €</b></div>
         <div class="slide-badges">
           <span><svg width="16" height="16" aria-hidden="true"><use href="#i-clock"/></svg> In preparazione</span>
-          <span><svg width="16" height="16" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento 72 mesi</span>
+          <span><svg width="16" height="16" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento fino a 72 mesi</span>
         </div>
         <div class="slide-cta">
           <button class="btn btn-outline-light" type="button" data-detail="mito">Dettagli</button>
@@ -852,14 +921,16 @@ dialog[open]{animation:modal-in .45s var(--ease)}
       <svg width="30" height="30" aria-hidden="true"><use href="#i-shield"/></svg>
       <div><b>Garanzia 12 mesi</b><span>incluse su ogni vettura</span></div>
     </div>
-    <div class="trust-item reveal" style="--d:.08s">
+    <a class="trust-item" style="--d:.08s" href="#servizi" aria-label="Finanziamento fino a 72 mesi: scopri come funziona">
       <svg width="30" height="30" aria-hidden="true"><use href="#i-card"/></svg>
-      <div><b>Finanziamento 72 mesi</b><span>rata su misura per te</span></div>
-    </div>
-    <div class="trust-item reveal" style="--d:.16s">
+      <div><b>Finanziamento fino a 72 mesi</b><span>tocca e scopri come funziona</span></div>
+      <span class="trust-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5.5 6 6.5-6 6.5"/></svg></span>
+    </a>
+    <a class="trust-item" style="--d:.16s" href="#valutazione-usato" aria-label="Valutiamo il tuo usato: mandaci foto, dati e prezzo richiesto">
       <svg width="30" height="30" aria-hidden="true"><use href="#i-swap"/></svg>
-      <div><b>Valutiamo il tuo usato</b><span>permuta semplice e veloce</span></div>
-    </div>
+      <div><b>Valutiamo il tuo usato</b><span>tocca e mandaci foto e dati</span></div>
+      <span class="trust-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5.5 6 6.5-6 6.5"/></svg></span>
+    </a>
     <div class="trust-item reveal" style="--d:.24s">
       <svg width="30" height="30" aria-hidden="true"><use href="#i-clock"/></svg>
       <div><b>Test drive</b><span>su appuntamento, senza impegno</span></div>
@@ -932,7 +1003,7 @@ dialog[open]{animation:modal-in .45s var(--ease)}
             </ul>
             <div class="badges">
               <span><svg width="15" height="15" aria-hidden="true"><use href="#i-shield"/></svg> Garanzia 12 mesi</span>
-              <span><svg width="15" height="15" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento 72 mesi</span>
+              <span><svg width="15" height="15" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento fino a 72 mesi</span>
             </div>
             <div class="price-row"><span class="price">15.500 €</span><small>garanzia inclusa</small></div>
             <div class="actions">
@@ -966,7 +1037,7 @@ dialog[open]{animation:modal-in .45s var(--ease)}
             </ul>
             <div class="badges">
               <span><svg width="15" height="15" aria-hidden="true"><use href="#i-shield"/></svg> Garanzia 12 mesi</span>
-              <span><svg width="15" height="15" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento 72 mesi</span>
+              <span><svg width="15" height="15" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento fino a 72 mesi</span>
             </div>
             <div class="price-row"><span class="price">16.800 €</span><small>garanzia inclusa</small></div>
             <div class="actions">
@@ -1000,7 +1071,7 @@ dialog[open]{animation:modal-in .45s var(--ease)}
             </ul>
             <div class="badges">
               <span><svg width="15" height="15" aria-hidden="true"><use href="#i-shield"/></svg> Garanzia 12 mesi</span>
-              <span><svg width="15" height="15" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento 72 mesi</span>
+              <span><svg width="15" height="15" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento fino a 72 mesi</span>
             </div>
             <div class="price-row"><span class="price">8.500 €</span><small>garanzia inclusa</small></div>
             <div class="actions">
@@ -1034,7 +1105,7 @@ dialog[open]{animation:modal-in .45s var(--ease)}
             </ul>
             <div class="badges">
               <span><svg width="15" height="15" aria-hidden="true"><use href="#i-clock"/></svg> In preparazione</span>
-              <span><svg width="15" height="15" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento 72 mesi</span>
+              <span><svg width="15" height="15" aria-hidden="true"><use href="#i-card"/></svg> Finanziamento fino a 72 mesi</span>
             </div>
             <div class="price-row"><span class="price">6.200 €</span><small>prezzo previsto</small></div>
             <div class="actions">
@@ -1118,7 +1189,8 @@ dialog[open]{animation:modal-in .45s var(--ease)}
           <div class="num">03</div>
           <div class="ico"><svg width="34" height="34" aria-hidden="true"><use href="#i-swap"/></svg></div>
           <h3>Valutiamo il tuo usato</h3>
-          <p>Hai un'auto da dare in permuta? Mandaci foto e dati su WhatsApp e ti facciamo una valutazione.</p>
+          <p>Hai un'auto da dare in permuta o da vendere? Mandaci foto, dati e il prezzo che vorresti realizzare: ti ricontattiamo con la nostra valutazione.</p>
+          <a class="btn btn-outline-light" href="#valutazione-usato">Valuta il tuo usato</a>
         </div>
         <div class="service reveal" style="--d:.24s">
           <div class="num">04</div>
@@ -1337,6 +1409,194 @@ dialog[open]{animation:modal-in .45s var(--ease)}
 
 </main>
 
+<!-- Pagina valutazione usato -->
+<section class="valuation-page" id="valutazione-usato" aria-label="Valutazione del tuo usato" hidden>
+  <div class="wrap">
+    <a class="back-link" href="#top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>
+      Torna alla pagina principale
+    </a>
+    <div class="assist-grid">
+      <div class="assist-copy">
+        <div class="sec-head">
+          <p class="kicker">Valutazione usato</p>
+          <h2 id="valutazione-title" tabindex="-1">Valutiamo il tuo usato.</h2>
+        </div>
+        <p class="lead">Mandaci <strong>foto</strong>, <strong>dati della macchina</strong> e il <strong>prezzo che vorresti realizzare</strong>: la richiesta ci arriva su <strong>WhatsApp già ordinata</strong> e ti ricontattiamo con la nostra valutazione, per la permuta o per l'acquisto diretto.</p>
+        <ol class="assist-steps">
+          <li>
+            <b class="step-n">1</b>
+            <div><h3>Compila i dati</h3><p>Marca, modello, anno, chilometri e prezzo richiesto. Bastano due minuti.</p></div>
+          </li>
+          <li>
+            <b class="step-n">2</b>
+            <div><h3>Aggiungi le foto</h3><p>Più foto ci mandi, più la valutazione sarà precisa.</p></div>
+          </li>
+          <li>
+            <b class="step-n">3</b>
+            <div><h3>Ti ricontattiamo noi</h3><p>Al numero che ci hai lasciato, con la valutazione della tua auto.</p></div>
+          </li>
+        </ol>
+        <ul class="photo-tips" aria-label="Foto consigliate">
+          <li><svg width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg> Davanti e dietro, di tre quarti</li>
+          <li><svg width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg> Un lato intero della macchina</li>
+          <li><svg width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg> Interni e cruscotto con i chilometri</li>
+          <li><svg width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg> Eventuali danni, graffi o spie accese</li>
+        </ul>
+        <div class="assist-urgent">
+          <div>
+            <b>Preferisci parlarne a voce?</b>
+            <span>Chiamaci e raccontaci la tua auto.</span>
+          </div>
+          <a class="btn btn-white" href="tel:+393455972039">
+            <svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg> 345 597 2039
+          </a>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form id="valuation-form" novalidate>
+          <h3>Richiedi la valutazione</h3>
+          <p class="form-intro">I campi con <span aria-hidden="true">*</span> sono obbligatori.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="v-nome">Il tuo nome <span class="req" aria-hidden="true">*</span></label>
+              <input id="v-nome" name="nome" type="text" placeholder="Es. Mario Rossi" autocomplete="name" required aria-describedby="v-nome-error">
+              <p class="field-error" id="v-nome-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="v-telefono">Il tuo telefono <span class="req" aria-hidden="true">*</span></label>
+              <input id="v-telefono" name="telefono" type="tel" placeholder="Es. 333 123 4567" autocomplete="tel" inputmode="tel" required aria-describedby="v-telefono-hint v-telefono-error">
+              <p class="hint" id="v-telefono-hint">Ci serve per ricontattarti con la valutazione.</p>
+              <p class="field-error" id="v-telefono-error" hidden></p>
+            </div>
+            <div class="field full">
+              <label for="v-auto">Marca e modello <span class="req" aria-hidden="true">*</span></label>
+              <input id="v-auto" name="auto" type="text" placeholder="Es. Fiat Panda 1.2 Lounge" autocomplete="off" required aria-describedby="v-auto-error">
+              <p class="field-error" id="v-auto-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="v-anno">Anno di immatricolazione <span class="req" aria-hidden="true">*</span></label>
+              <input id="v-anno" name="anno" type="text" placeholder="Es. 2019" autocomplete="off" inputmode="numeric" maxlength="4" required aria-describedby="v-anno-error">
+              <p class="field-error" id="v-anno-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="v-km">Chilometri <span class="req" aria-hidden="true">*</span></label>
+              <input id="v-km" name="km" type="text" placeholder="Es. 85.000" autocomplete="off" inputmode="numeric" required aria-describedby="v-km-error">
+              <p class="field-error" id="v-km-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="v-carburante">Carburante <span class="req" aria-hidden="true">*</span></label>
+              <select id="v-carburante" name="carburante" required aria-describedby="v-carburante-error">
+                <option value="">Scegli…</option>
+                <option>Benzina</option>
+                <option>Diesel</option>
+                <option>GPL</option>
+                <option>Metano</option>
+                <option>Ibrida</option>
+                <option>Elettrica</option>
+              </select>
+              <p class="field-error" id="v-carburante-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="v-cambio">Cambio <span class="req" aria-hidden="true">*</span></label>
+              <select id="v-cambio" name="cambio" required aria-describedby="v-cambio-error">
+                <option value="">Scegli…</option>
+                <option>Manuale</option>
+                <option>Automatico</option>
+              </select>
+              <p class="field-error" id="v-cambio-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="v-targa">Targa <span class="opt">(facoltativo)</span></label>
+              <div class="plate" id="v-plate">
+                <span class="eu" aria-hidden="true"><i>★</i>I</span>
+                <input id="v-targa" name="targa" type="text" placeholder="AB123CD" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="11" aria-describedby="v-targa-hint v-targa-error">
+              </div>
+              <p class="hint" id="v-targa-hint">Ci aiuta a valutare meglio l'auto.</p>
+              <p class="field-error" id="v-targa-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="v-prezzo">Prezzo richiesto <span class="req" aria-hidden="true">*</span></label>
+              <div class="price-input">
+                <input id="v-prezzo" name="prezzo" type="text" placeholder="Es. 6.500" autocomplete="off" inputmode="numeric" required aria-describedby="v-prezzo-hint v-prezzo-error">
+                <span aria-hidden="true">€</span>
+              </div>
+              <p class="hint" id="v-prezzo-hint">Quanto vorresti realizzare dalla tua auto.</p>
+              <p class="field-error" id="v-prezzo-error" hidden></p>
+            </div>
+            <div class="field full">
+              <label for="v-scopo">Cosa vuoi fare? <span class="opt">(facoltativo)</span></label>
+              <select id="v-scopo" name="scopo">
+                <option value="">Scegli…</option>
+                <option>Darla in permuta per un'altra auto</option>
+                <option>Venderla a Economy Auto</option>
+                <option>Non lo so ancora, voglio solo una valutazione</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="v-note">Condizioni e note <span class="opt">(facoltativo)</span></label>
+              <textarea id="v-note" name="note" placeholder="Raccontaci le condizioni: tagliandi, revisione, gomme, eventuali danni o lavori da fare, optional importanti…"></textarea>
+            </div>
+            <div class="field full">
+              <label for="v-foto">Foto della macchina <span class="req" aria-hidden="true">*</span></label>
+              <div class="photo-drop" id="v-photo-drop">
+                <span class="photo-ico" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>
+                </span>
+                <b>Tocca per aggiungere le foto</b>
+                <span>Puoi sceglierne più di una: davanti, dietro, lato, interni e cruscotto. Massimo 12 foto.</span>
+                <input id="v-foto" name="foto" type="file" accept="image/*" multiple required aria-describedby="v-foto-error">
+              </div>
+              <div class="photo-previews" id="v-photo-previews"></div>
+              <p class="photo-count" id="v-photo-count" aria-live="polite"></p>
+              <p class="field-error" id="v-foto-error" hidden></p>
+            </div>
+          </div>
+          <p class="privacy-note">
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-shield"/></svg>
+            <span>I dati e le foto che inserisci servono solo per valutare la tua auto e ricontattarti. Niente spam, niente cessione a terzi.</span>
+          </p>
+          <button class="btn btn-wa btn-submit" type="submit">
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg> Invia richiesta di valutazione
+          </button>
+          <p class="form-note">Prima dell'invio vedrai un riepilogo di conferma, poi potrai mandarci tutto su WhatsApp.</p>
+        </form>
+
+        <div class="assist-confirm" id="valuation-confirm" hidden>
+          <div class="confirm-ico" aria-hidden="true">
+            <svg width="26" height="26"><use href="#i-check"/></svg>
+          </div>
+          <h3 id="valuation-confirm-title" tabindex="-1">Controlla la tua richiesta</h3>
+          <p id="v-confirm-intro">È tutto giusto? Tocca il pulsante verde per mandarci dati e foto su WhatsApp.</p>
+          <dl class="confirm-summary">
+            <div><dt>Auto</dt><dd id="vc-auto"></dd></div>
+            <div><dt>Anno · Km</dt><dd id="vc-anno-km"></dd></div>
+            <div><dt>Motore · Cambio</dt><dd id="vc-motore"></dd></div>
+            <div id="vc-targa-row" hidden><dt>Targa</dt><dd class="plate-val" id="vc-targa"></dd></div>
+            <div><dt>Prezzo richiesto</dt><dd id="vc-prezzo"></dd></div>
+            <div id="vc-scopo-row" hidden><dt>Obiettivo</dt><dd id="vc-scopo"></dd></div>
+            <div id="vc-note-row" hidden><dt>Note</dt><dd id="vc-note"></dd></div>
+            <div><dt>Foto</dt><dd id="vc-foto"></dd></div>
+            <div><dt>Nome</dt><dd id="vc-nome"></dd></div>
+            <div><dt>Telefono</dt><dd id="vc-telefono"></dd></div>
+          </dl>
+          <div class="confirm-actions">
+            <button class="btn btn-wa" type="button" id="valuation-share" hidden>
+              <svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg> Invia foto e dati
+            </button>
+            <a class="btn btn-wa" id="valuation-wa" target="_blank" rel="noopener" href="https://wa.me/393455972039">
+              <svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg> Apri WhatsApp e invia
+            </a>
+            <button class="btn btn-outline" type="button" id="valuation-edit">Modifica i dati</button>
+          </div>
+          <p class="form-note" id="v-photo-note"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="footer-grid">
@@ -1349,6 +1609,7 @@ dialog[open]{animation:modal-in .45s var(--ease)}
         <ul>
           <li><a href="#auto">Auto in stock</a></li>
           <li><a href="#servizi">Servizi</a></li>
+          <li><a href="#valutazione-usato">Valutazione del tuo usato</a></li>
           <li><a href="#assistenza">Richiesta assistenza</a></li>
           <li><a href="#chi-siamo">Chi siamo</a></li>
           <li><a href="#contatti">Contatti</a></li>
@@ -2094,6 +2355,284 @@ window.addEventListener("hashchange", function () {
       floatWa.classList.toggle("hidden", entries[0].isIntersecting);
     }, { threshold: 0.12 }).observe(section);
   }
+})();
+
+/* Valutazione usato: pagina dedicata (#valutazione-usato) con foto,
+   dati e prezzo richiesto. Invio su WhatsApp: se il telefono lo permette
+   le foto partono insieme al messaggio tramite la condivisione di sistema,
+   altrimenti il messaggio si apre in chat e le foto si allegano lì.
+   Nessun dato salvato. */
+(function () {
+  var page = document.getElementById("valutazione-usato");
+  var form = document.getElementById("valuation-form");
+  if (!page || !form) return;
+  var hero = document.getElementById("hero");
+  var trust = document.querySelector(".trust");
+  var main = document.getElementById("top");
+  var floatWa = document.querySelector(".float-wa");
+  var confirmBox = document.getElementById("valuation-confirm");
+  var plateBox = document.getElementById("v-plate");
+  var photoDrop = document.getElementById("v-photo-drop");
+  var previews = document.getElementById("v-photo-previews");
+  var photoCount = document.getElementById("v-photo-count");
+  var fields = {
+    nome: document.getElementById("v-nome"),
+    telefono: document.getElementById("v-telefono"),
+    auto: document.getElementById("v-auto"),
+    anno: document.getElementById("v-anno"),
+    km: document.getElementById("v-km"),
+    carburante: document.getElementById("v-carburante"),
+    cambio: document.getElementById("v-cambio"),
+    targa: document.getElementById("v-targa"),
+    prezzo: document.getElementById("v-prezzo"),
+    scopo: document.getElementById("v-scopo"),
+    note: document.getElementById("v-note"),
+    foto: document.getElementById("v-foto")
+  };
+  var PLATE_RE = /^([A-Z]{2}[0-9]{3}[A-Z]{2}|[A-Z]{1,2}[0-9]{4,6}|[0-9]{3}[A-Z]{2}[0-9]{2})$/;
+  var MAX_PHOTOS = 12;
+  var photos = []; /* {file, url} */
+  var valuationMsg = "";
+
+  /* --- Apertura / chiusura della pagina dedicata --- */
+  var pageOpen = false;
+  function setPage(open) {
+    if (open === pageOpen) return;
+    pageOpen = open;
+    page.hidden = !open;
+    hero.hidden = open;
+    trust.hidden = open;
+    main.hidden = open;
+    if (floatWa) floatWa.classList.toggle("hidden", open);
+    if (open) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      document.getElementById("valutazione-title").focus({ preventScroll: true });
+      /* Il salto all'ancora del browser arriva dopo: riporta in cima
+         così titolo e pulsante indietro restano visibili sotto l'header. */
+      requestAnimationFrame(function () {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      });
+    }
+  }
+  function syncFromHash() {
+    if (window.location.hash === "#valutazione-usato") {
+      setPage(true);
+    } else if (pageOpen) {
+      setPage(false);
+      var id = window.location.hash.slice(1);
+      var target = id && id !== "top" ? document.getElementById(id) : null;
+      if (target) target.scrollIntoView();
+      else window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener("hashchange", syncFromHash);
+  syncFromHash();
+
+  /* --- Validazione --- */
+  function setError(input, msg) {
+    var err = document.getElementById(input.id + "-error");
+    if (err) {
+      err.textContent = msg || "";
+      err.hidden = !msg;
+    }
+    if (msg) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+    if (input === fields.targa) plateBox.classList.toggle("invalid", !!msg);
+    if (input === fields.foto) photoDrop.classList.toggle("invalid", !!msg);
+    return !msg;
+  }
+  function formatThousands(input, maxDigits) {
+    var digits = input.value.replace(/[^0-9]/g, "").slice(0, maxDigits);
+    input.value = digits ? Number(digits).toLocaleString("it-IT") : "";
+  }
+  fields.targa.addEventListener("input", function () {
+    fields.targa.value = fields.targa.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+    setError(fields.targa, "");
+  });
+  fields.anno.addEventListener("input", function () {
+    fields.anno.value = fields.anno.value.replace(/[^0-9]/g, "").slice(0, 4);
+    setError(fields.anno, "");
+  });
+  fields.km.addEventListener("input", function () {
+    formatThousands(fields.km, 7);
+    setError(fields.km, "");
+  });
+  fields.prezzo.addEventListener("input", function () {
+    formatThousands(fields.prezzo, 7);
+    setError(fields.prezzo, "");
+  });
+  [fields.nome, fields.telefono, fields.auto, fields.carburante, fields.cambio]
+    .forEach(function (input) {
+      input.addEventListener("input", function () { setError(input, ""); });
+      input.addEventListener("change", function () { setError(input, ""); });
+    });
+
+  /* --- Foto: anteprime e rimozione --- */
+  function renderPhotos() {
+    previews.innerHTML = "";
+    photos.forEach(function (photo, i) {
+      var fig = document.createElement("figure");
+      fig.className = "photo-thumb";
+      var img = document.createElement("img");
+      img.src = photo.url;
+      img.alt = "Foto " + (i + 1) + " della tua auto";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("aria-label", "Rimuovi la foto " + (i + 1));
+      btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+      btn.addEventListener("click", function () {
+        URL.revokeObjectURL(photos[i].url);
+        photos.splice(i, 1);
+        renderPhotos();
+      });
+      fig.appendChild(img);
+      fig.appendChild(btn);
+      previews.appendChild(fig);
+    });
+    photoCount.textContent = photos.length
+      ? photos.length + (photos.length === 1 ? " foto aggiunta" : " foto aggiunte") +
+        " su " + MAX_PHOTOS + " — tocca il riquadro per aggiungerne altre."
+      : "";
+  }
+  fields.foto.addEventListener("change", function () {
+    var chosen = Array.prototype.slice.call(fields.foto.files || []);
+    var skipped = 0;
+    chosen.forEach(function (file) {
+      if (photos.length >= MAX_PHOTOS || file.type.indexOf("image/") !== 0) {
+        skipped++;
+        return;
+      }
+      photos.push({ file: file, url: URL.createObjectURL(file) });
+    });
+    fields.foto.value = "";
+    renderPhotos();
+    if (photos.length) setError(fields.foto, "");
+    if (skipped) toast("Alcune foto non sono state aggiunte: massimo " + MAX_PHOTOS + " immagini.");
+  });
+
+  function validate() {
+    var firstBad = null;
+    function check(input, ok, msg) {
+      if (!setError(input, ok ? "" : msg) && !firstBad) firstBad = input;
+    }
+    check(fields.nome, fields.nome.value.trim().length >= 3,
+      "Inserisci il tuo nome, così sappiamo come chiamarti.");
+    var telDigits = fields.telefono.value.replace(/[^0-9]/g, "");
+    check(fields.telefono, telDigits.length >= 9 && telDigits.length <= 15,
+      "Inserisci un numero di telefono valido: ci serve per ricontattarti.");
+    check(fields.auto, fields.auto.value.trim().length >= 3,
+      "Inserisci marca e modello della macchina, es. Fiat Panda 1.2 Lounge.");
+    var anno = parseInt(fields.anno.value, 10);
+    check(fields.anno, anno >= 1950 && anno <= new Date().getFullYear() + 1,
+      "Inserisci l'anno di immatricolazione, es. 2019.");
+    check(fields.km, fields.km.value.replace(/[^0-9]/g, "").length > 0,
+      "Inserisci i chilometri attuali della macchina.");
+    check(fields.carburante, !!fields.carburante.value,
+      "Scegli il carburante della macchina.");
+    check(fields.cambio, !!fields.cambio.value,
+      "Scegli il tipo di cambio.");
+    var targa = fields.targa.value.trim();
+    if (targa) check(fields.targa, PLATE_RE.test(targa),
+      "Controlla la targa: il formato è tipo AB123CD, senza spazi. Oppure lasciala vuota.");
+    var prezzo = parseInt(fields.prezzo.value.replace(/[^0-9]/g, ""), 10);
+    check(fields.prezzo, prezzo > 0,
+      "Inserisci il prezzo che vorresti realizzare dalla tua auto.");
+    check(fields.foto, photos.length > 0,
+      "Aggiungi almeno una foto della macchina: ci serve per valutarla.");
+    if (firstBad) {
+      if (firstBad === fields.foto) photoDrop.scrollIntoView({ block: "center", behavior: "smooth" });
+      else firstBad.focus();
+    }
+    return !firstBad;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!validate()) return;
+    var nome = fields.nome.value.trim();
+    var telefono = fields.telefono.value.trim();
+    var auto = fields.auto.value.trim();
+    var anno = fields.anno.value.trim();
+    var km = fields.km.value.trim();
+    var carburante = fields.carburante.value;
+    var cambio = fields.cambio.value;
+    var targa = fields.targa.value.trim();
+    var prezzo = fields.prezzo.value.trim();
+    var scopo = fields.scopo.value;
+    var note = fields.note.value.trim();
+
+    document.getElementById("vc-auto").textContent = auto;
+    document.getElementById("vc-anno-km").textContent = anno + " · " + km + " km";
+    document.getElementById("vc-motore").textContent = carburante + " · Cambio " + cambio.toLowerCase();
+    document.getElementById("vc-targa-row").hidden = !targa;
+    document.getElementById("vc-targa").textContent = targa;
+    document.getElementById("vc-prezzo").textContent = prezzo + " €";
+    document.getElementById("vc-scopo-row").hidden = !scopo;
+    document.getElementById("vc-scopo").textContent = scopo;
+    document.getElementById("vc-note-row").hidden = !note;
+    document.getElementById("vc-note").textContent = note;
+    document.getElementById("vc-foto").textContent =
+      photos.length + (photos.length === 1 ? " foto pronta da inviare" : " foto pronte da inviare");
+    document.getElementById("vc-nome").textContent = nome;
+    document.getElementById("vc-telefono").textContent = telefono;
+
+    valuationMsg = "Valutazione usato EconomyAuto\n\n" +
+      "Auto: " + auto + "\n" +
+      "Anno: " + anno + "\n" +
+      "Km: " + km + " km\n" +
+      "Carburante: " + carburante + "\n" +
+      "Cambio: " + cambio + "\n" +
+      (targa ? "Targa: " + targa + "\n" : "") +
+      "Prezzo richiesto: " + prezzo + " €\n" +
+      (scopo ? "Obiettivo: " + scopo + "\n" : "") +
+      "\nNome: " + nome + "\n" +
+      "Telefono: " + telefono +
+      (note ? "\n\nCondizioni e note:\n" + note : "") + utmSuffix;
+    document.getElementById("valuation-wa").href =
+      "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(valuationMsg);
+
+    /* Se il telefono può condividere le foto, il pulsante principale le
+       manda insieme ai dati; altrimenti WhatsApp si apre con il solo
+       messaggio e le foto si allegano in chat. */
+    var files = photos.map(function (p) { return p.file; });
+    var canShareFiles = !!(navigator.share && navigator.canShare &&
+      navigator.canShare({ files: files }));
+    var shareBtn = document.getElementById("valuation-share");
+    var waBtn = document.getElementById("valuation-wa");
+    shareBtn.hidden = !canShareFiles;
+    waBtn.classList.toggle("btn-wa", !canShareFiles);
+    waBtn.classList.toggle("btn-outline", canShareFiles);
+    document.getElementById("v-photo-note").textContent = canShareFiles
+      ? "Con «Invia foto e dati» si apre la condivisione del telefono: scegli WhatsApp e la chat di Economy Auto (345 597 2039)."
+      : "Su WhatsApp si aprirà il messaggio già compilato: premi invio e poi allega in chat le foto che hai scelto qui.";
+
+    form.hidden = true;
+    confirmBox.hidden = false;
+    var confirmY = confirmBox.getBoundingClientRect().top + window.scrollY - 96;
+    window.scrollTo({ top: Math.max(confirmY, 0), behavior: "smooth" });
+    document.getElementById("valuation-confirm-title").focus({ preventScroll: true });
+    trackEvent("Lead", { method: "valutazione_usato" });
+  });
+
+  document.getElementById("valuation-share").addEventListener("click", function () {
+    var files = photos.map(function (p) { return p.file; });
+    navigator.share({
+      title: "Valutazione usato EconomyAuto",
+      text: valuationMsg,
+      files: files
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") return;
+      toast("Condivisione non riuscita: usa il pulsante WhatsApp e allega le foto in chat.");
+    });
+  });
+  document.getElementById("valuation-wa").addEventListener("click", function () {
+    toast("WhatsApp si sta aprendo: premi invio e allega le foto in chat.");
+  });
+  document.getElementById("valuation-edit").addEventListener("click", function () {
+    confirmBox.hidden = true;
+    form.hidden = false;
+    fields.nome.focus();
+  });
 })();
 
 document.getElementById("year").textContent = new Date().getFullYear();
