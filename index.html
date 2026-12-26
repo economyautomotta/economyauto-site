@@ -1687,7 +1687,7 @@ dialog[open]{animation:modal-in .45s var(--ease)}
 var WA_NUMBER = "393455972039";
 var CHECK = '<svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>';
 var STANDARD = [
-  "Ispezione completa e consegna tagliandata",
+  "Ispezione completa e tagliando pre consegna",
   "12 mesi di garanzia inclusa",
   "Possibilità di finanziamento fino a 72 mesi",
   "Valutiamo il tuo usato in permuta"
@@ -1840,7 +1840,7 @@ var CARS = {
       "ESP / DSC, airbag frontali, laterali e per la testa, attacchi Isofix"
     ],
     incl: [
-      "Ispezione completa e consegna tagliandata",
+      "Ispezione completa e tagliando pre consegna",
       "12 mesi di garanzia inclusa",
       "Valutiamo il tuo usato in permuta"
     ],
@@ -1860,7 +1860,7 @@ function shareTextFor(id) {
   var c = CARS[id];
   var guarantee = id === "mito"
     ? "In arrivo: ispezione e tagliando prima della consegna. Finanziamento fino a 72 mesi e valutazione del tuo usato."
-    : "Garanzia 12 mesi inclusa, consegna tagliandata, finanziamento fino a 72 mesi e valutazione del tuo usato.";
+    : "Garanzia 12 mesi inclusa, tagliando pre consegna, finanziamento fino a 72 mesi e valutazione del tuo usato.";
   return c.title + " — " + c.price + "\n" +
     c.shareSpecs + "\n" +
     guarantee + "\n" +
